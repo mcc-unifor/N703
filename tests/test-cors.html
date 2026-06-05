@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <button onclick="test()">Test CORS</button>
+    <pre id="out"></pre>
+
+    <script>
+        async function test() {
+            try {
+                const res = await fetch("http://localhost:3000/api/v1/health");
+                document.getElementById("out").textContent =
+                    `✅ CORS OK (${res.status})`;
+            } catch (e) {
+                document.getElementById("out").textContent =
+                    `❌ CORS blocked: ${e.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>
