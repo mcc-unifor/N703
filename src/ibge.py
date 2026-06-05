@@ -47,6 +47,19 @@ class Ibge:
             raise cls.sigla_invalida_error(sigla_estado)
 
     @classmethod
+    def health_check(cls):
+        url = f"{cls.BASE_URL}/municipios/v1/ce"
+
+        try:
+            response = requests.get(url, timeout=10)
+            if response.status_code == 200:
+                return {"status": "ok"}
+            else:
+                return {"status": "error"}
+        except Exception:
+            return {"status": "error"}
+
+    @classmethod
     def listar_cidades_estado(cls, sigla_estado: str):
         cls.checar_sigla(sigla_estado)
         url = f"{cls.BASE_URL}/municipios/v1/{sigla_estado}"

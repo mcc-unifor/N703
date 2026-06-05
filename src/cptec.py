@@ -75,6 +75,19 @@ class Cptec:
             )
 
     @classmethod
+    def health_check(cls):
+        url = f"{cls.BASE_URL}/cidade/fortaleza"
+
+        try:
+            response = requests.get(url, timeout=10)
+            if response.status_code == 200:
+                return {"status": "ok"}
+            else:
+                return {"status": "error"}
+        except Exception:
+            return {"status": "error"}
+
+    @classmethod
     def buscar_cidade(cls, nome_cidade: str):
         cls.check_nome_cidade(nome_cidade)
         url = f"{cls.BASE_URL}/cidade/{nome_cidade}"

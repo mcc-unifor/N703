@@ -41,6 +41,17 @@ def get_current_time():
 
 @router.get("/health")
 def health_check():
+    cptec_status = Cptec.health_check()
+    ibge_status = Ibge.health_check()
+
+    if cptec_status["status"] == "error" or ibge_status["status"] == "error":
+        return {
+            "status": "degraded",
+            "versao": VERSAO,
+            "timestamp": get_current_time(),
+            "motivo": "Serviço externo indisponível",
+        }
+
     return {
         "status": "healthy",
         "versao": VERSAO,
